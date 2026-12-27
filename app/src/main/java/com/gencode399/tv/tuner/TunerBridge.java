@@ -134,7 +134,12 @@ public final class TunerBridge implements Closeable {
         stopFilterLocked();
         mBroadcaster.closeAll();
 
-        Object settings = buildDvbsSettings(tp);
+        final Object settings;
+        try {
+            settings = buildDvbsSettings(tp);
+        } catch (Exception e) {
+            throw new IOException("DvbsFrontendSettings kurulamadi: " + e, e);
+        }
         Object result = invokeOrThrow(mTuner, "tune", new Class<?>[]{settings.getClass()}, settings);
         int res = result instanceof Integer ? (Integer) result : -1;
         int success = getStaticInt(mTunerClass, "RESULT_SUCCESS", 0);
