@@ -80,7 +80,7 @@ public final class Channel {
     @RequiresApi(api = Build.VERSION_CODES.N)
     public ContentValues toContentValues(String inputId) {
         ContentValues v = new ContentValues();
-        v.put(TvContract.Channels.COLUMN_NAME, name);
+        v.put("name", name); // COLUMN_NAME sabiti API 37'de kaldirildi; DB kolonu ayni
         v.put(TvContract.Channels.COLUMN_DISPLAY_NUMBER, displayNumber);
         v.put(TvContract.Channels.COLUMN_DISPLAY_NAME,
                 displayName.isEmpty() ? name : displayName);
@@ -89,8 +89,7 @@ public final class Channel {
         }
         v.put(TvContract.Channels.COLUMN_TYPE, type);
         v.put(TvContract.Channels.COLUMN_INPUT_ID, inputId);
-        // Canli akis (video tipi stream) - LiveChannels banner/zaman bilgisi icin sart.
-        v.put(TvContract.Channels.COLUMN_VIDEO_TYPE, TvContract.Channels.VIDEO_TYPE_STREAM);
+        // Not: API 37'de COLUMN_VIDEO_TYPE/VIDEO_TYPE_STREAM kaldirildi; kolon opsiyoneldir.
         if (isDvb()) {
             v.put(TvContract.Channels.COLUMN_ORIGINAL_NETWORK_ID, originalNetworkId);
             v.put(TvContract.Channels.COLUMN_TRANSPORT_STREAM_ID, transportStreamId);
@@ -136,7 +135,7 @@ public final class Channel {
         Channel ch = new Channel();
         int idIdx = c.getColumnIndex(TvContract.Channels._ID);
         if (idIdx >= 0) ch.tvId = c.getLong(idIdx);
-        ch.name = getString(c, TvContract.Channels.COLUMN_NAME);
+        ch.name = getString(c, "name");
         ch.displayNumber = getString(c, TvContract.Channels.COLUMN_DISPLAY_NUMBER);
         ch.displayName = getString(c, TvContract.Channels.COLUMN_DISPLAY_NAME);
         ch.description = getStringOrNull(c, TvContract.Channels.COLUMN_DESCRIPTION);
@@ -152,7 +151,7 @@ public final class Channel {
             ch.applyInternalData(new String(blob, StandardCharsets.UTF_8));
         }
         if (KIND_DVB.equals(ch.kind)) {
-            switch (standard) {
+            switch (ch.standard) {
                 case "S":  ch.type = TYPE_DVB_S; break;
                 case "T":  ch.type = TYPE_DVB_T; break;
                 case "T2": ch.type = TYPE_DVB_T2; break;

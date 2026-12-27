@@ -35,7 +35,7 @@ public final class ChannelStore {
 
     private static final String[] CHANNEL_PROJECTION = {
             TvContract.Channels._ID,
-            TvContract.Channels.COLUMN_NAME,
+            "name", // COLUMN_NAME API 37'de kaldirildi
             TvContract.Channels.COLUMN_DISPLAY_NUMBER,
             TvContract.Channels.COLUMN_DISPLAY_NAME,
             TvContract.Channels.COLUMN_DESCRIPTION,

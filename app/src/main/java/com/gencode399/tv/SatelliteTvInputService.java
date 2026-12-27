@@ -112,7 +112,7 @@ public class SatelliteTvInputService extends TvInputService {
 
         SatelliteSession(@NonNull Context context, @NonNull String inputId,
                          @NonNull Handler playerHandler) {
-            super(context, inputId);
+            super(context); // API 37: Session(Context) - inputId bizde saklaniyor
             mContext = context.getApplicationContext();
             mInputId = inputId;
             mHandler = playerHandler;
@@ -170,21 +170,6 @@ public class SatelliteTvInputService extends TvInputService {
         @Override
         public boolean onSelectTrack(final int type, final String trackId) {
             mHandler.post(() -> selectTrack(type, trackId));
-            return true;
-        }
-
-        @Override
-        public boolean onUnselectTrack(final int type, final String trackId) {
-            mHandler.post(() -> {
-                if (mActivePlayer == null) return;
-                int media3Type = tvTypeToMedia3(type);
-                if (media3Type < 0) return;
-                TrackSelectionParameters params = mActivePlayer.getTrackSelectionParameters()
-                        .buildUpon()
-                        .clearOverridesOfType(media3Type)
-                        .build();
-                mActivePlayer.setTrackSelectionParameters(params);
-            });
             return true;
         }
 
@@ -374,7 +359,7 @@ public class SatelliteTvInputService extends TvInputService {
                 seen++;
                 if (seen == index && group.length > 0) {
                     TrackSelectionOverride override = new TrackSelectionOverride(
-                            group.mediaTrackGroup, 0);
+                            group.getMediaTrackGroup(), 0);
                     TrackSelectionParameters params = mActivePlayer
                             .getTrackSelectionParameters().buildUpon()
                             .clearOverridesOfType(mediaType)
@@ -391,8 +376,7 @@ public class SatelliteTvInputService extends TvInputService {
             switch (tvType) {
                 case TvTrackInfo.TYPE_VIDEO: return C.TRACK_TYPE_VIDEO;
                 case TvTrackInfo.TYPE_AUDIO: return C.TRACK_TYPE_AUDIO;
-                case TvTrackInfo.TYPE_SUBTITLE:
-                case TvTrackInfo.TYPE_TEXT: return C.TRACK_TYPE_TEXT;
+                case TvTrackInfo.TYPE_SUBTITLE: return C.TRACK_TYPE_TEXT;
                 default: return -1;
             }
         }

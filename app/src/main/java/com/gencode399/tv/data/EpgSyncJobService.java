@@ -124,7 +124,7 @@ public final class EpgSyncJobService extends JobService {
             v.put(TvContract.Programs.COLUMN_CHANNEL_ID, channelId);
             v.put(TvContract.Programs.COLUMN_TITLE, p.title);
             if (p.description != null) {
-                v.put(TvContract.Programs.COLUMN_DESCRIPTION, p.description);
+                v.put("description", p.description); // Programs.COLUMN_DESCRIPTION API 37'de yok
             }
             v.put(TvContract.Programs.COLUMN_START_TIME_UTC_MILLIS, p.startMs);
             v.put(TvContract.Programs.COLUMN_END_TIME_UTC_MILLIS, p.endMs);
@@ -140,7 +140,7 @@ public final class EpgSyncJobService extends JobService {
         return programs.size();
     }
 
-    private void applyOps(@NonNull List<ContentProviderOperation> ops) {
+    private void applyOps(@NonNull java.util.ArrayList<ContentProviderOperation> ops) {
         try {
             getContentResolver().applyBatch(TvContract.AUTHORITY, ops);
         } catch (RemoteException | OperationApplicationException e) {

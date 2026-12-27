@@ -293,7 +293,7 @@ public final class TunerBridge implements Closeable {
                     if (status == dataReady) {
                         drainFilter();
                     } else if (status == overflow) {
-                        invoke(mFilter, "flush");
+                        TunerBridge.invoke(mFilter, "flush");
                         mFilterReadOffset = 0;
                     }
                 }

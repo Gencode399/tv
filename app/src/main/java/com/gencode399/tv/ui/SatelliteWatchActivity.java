@@ -42,7 +42,11 @@ public class SatelliteWatchActivity extends Activity {
 
     private final Handler mUi = new Handler(Looper.getMainLooper());
     private final ExecutorService mWorker = Executors.newSingleThreadExecutor();
-    private final Runnable mHideBanner = () -> mBanner.setVisibility(View.GONE);
+    private final Runnable mHideBanner = this::hideBanner;
+
+    private void hideBanner() {
+        mBanner.setVisibility(View.GONE);
+    }
 
     private ChannelStore mStore;
     private TvView mTvView;

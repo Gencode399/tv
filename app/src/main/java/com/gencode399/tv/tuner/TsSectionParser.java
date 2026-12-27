@@ -218,7 +218,7 @@ public final class TsSectionParser {
                         int nameLen = s[nameLenPos] & 0xFF;
                         int nameStart = nameLenPos + 1;
                         if (nameStart + nameLen <= descEnd) {
-                            svc(serviceId).name = cleanServiceName(
+                            service(serviceId).name = cleanServiceName(
                                     s, nameStart, nameLen);
                         }
                     }
