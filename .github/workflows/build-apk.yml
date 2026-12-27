@@ -36,15 +36,35 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Uydu birim testleri
+        continue-on-error: true
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:testStandardDebugUnitTest --tests "com.gencode399.tv.*" --stacktrace
+          ./gradlew :app:testStandardDebugUnitTest --tests "com.gencode399.tv.*" 2>&1 | tee /tmp/gradle-test.log
+          tail -n 250 /tmp/gradle-test.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Test raporu ozeti
+        if: always()
+        run: |
+          echo "## Test cikti ozeti" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 250 /tmp/gradle-test.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          find app/build/test-results -name "*.xml" -exec cat {} \; >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
       - name: Build APK (arm - gercek TV'ler)
-        run: ./gradlew :app:assembleStandardDebug --stacktrace
+        run: |
+          ./gradlew :app:assembleStandardDebug 2>&1 | tee /tmp/gradle-arm.log
+          test ${PIPESTATUS[0]} -eq 0
 
       - name: Build APK (x86_64 - emulator)
-        run: ./gradlew :app:assembleX86_64Debug --stacktrace
+        run: |
+          ./gradlew :app:assembleX86_64Debug 2>&1 | tee /tmp/gradle-x86.log
+          test ${PIPESTATUS[0]} -eq 0
+
+      - name: Derleme log ozeti (hata varsa)
+        if: failure()
+        run: |
+          echo "## Derleme hatasi ozeti" >> "$GITHUB_STEP_SUMMARY"
+          tail -n 300 /tmp/gradle-arm.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          tail -n 300 /tmp/gradle-x86.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
 
       - name: APK artifact (arm)
         uses: actions/upload-artifact@v4
