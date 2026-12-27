@@ -1,0 +1,245 @@
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :app:testStandardDebugUnitTest --tests com.gencode399.tv.*
+> Task :app:verifyI18nLiterals
+> Task :app:preBuild
+> Task :app:preStandardDebugBuild
+> Task :app:preStandardDebugUnitTestBuild
+> Task :app:generateStandardDebugResources
+> Task :app:generateStandardDebugBuildConfig
+> Task :app:packageStandardDebugResources
+> Task :app:mapStandardDebugSourceSetPaths
+> Task :app:javaPreCompileStandardDebug
+> Task :app:createStandardDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksStandardDebug
+> Task :app:processStandardDebugNavigationResources
+> Task :app:checkStandardDebugAarMetadata
+> Task :app:compileStandardDebugNavigationResources
+> Task :app:javaPreCompileStandardDebugUnitTest
+> Task :app:parseStandardDebugLocalResources
+> Task :app:processStandardDebugMainManifest
+> Task :app:processStandardDebugManifest
+> Task :app:processStandardDebugManifestForPackage
+> Task :app:generateStandardDebugRFile
+> Task :app:mergeStandardDebugResources
+> Task :app:processStandardDebugResources
+> Task :app:kspStandardDebugKotlin
+> Task :app:compileStandardDebugKotlin
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:420:22 Property delegate must have a 'getValue(Nothing?, KProperty0<*>)' method. None of the following functions is applicable:
+fun FloatState.getValue(thisObj: Any?, property: KProperty<*>): Float
+fun DoubleState.getValue(thisObj: Any?, property: KProperty<*>): Double
+fun IntState.getValue(thisObj: Any?, property: KProperty<*>): Int
+fun LongState.getValue(thisObj: Any?, property: KProperty<*>): Long
+fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:420:41 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:420:41 Candidate 'fun <T> StateFlow<T>.collectAsStateWithLifecycle(lifecycle: Lifecycle, minActiveState: Lifecycle.State = ..., context: CoroutineContext = ...): State<T>' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:421:19 Unresolved reference 'message'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:421:28 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:421:28 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:421:34 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:422:86 Unresolved reference 'PickedFolder'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsViewModel.kt:184:76 Unresolved reference 'PickedFolder'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsViewModel.kt:184:91 Null cannot be a value of a non-null type 'uninferred T (of fun <T> MutableStateFlow)'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsViewModel.kt:187:59 Unresolved reference 'PickedFolder'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsViewModel.kt:187:90 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt:43:31 Unresolved reference 'CatchupWindow'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/epg/EpgViewModel.kt:611:9 Unresolved reference 'CatchupWindow'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/epg/ProgrammeDayPage.kt:57:31 Unresolved reference 'CatchupWindow'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/epg/ProgrammeDayPage.kt:120:21 Unresolved reference 'CatchupWindow'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:468:58 Unresolved reference 'CatchupPlayback'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1221:58 Unresolved reference 'onArchiveEnded' on receiver of type 'LiveTimeshift'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1225:16 Unresolved reference 'onRewindEnded' on receiver of type 'OwnTVPlayer'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1230:20 Unresolved reference 'onRewindEnded' on receiver of type 'OwnTVPlayer'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1230:58 Unresolved reference 'onRewindEnded' on receiver of type 'OwnTVPlayer'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1240:42 Unresolved reference 'retry' on receiver of type 'LiveTuneController'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1241:73 Unresolved reference 'retry' on receiver of type 'LiveTimeshift'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1242:19 Unresolved reference 'retry' on receiver of type 'LiveTuneController'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:1297:40 Argument type mismatch: actual type is '() -> Boolean', but 'Boolean' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:2036:40 Unresolved reference 'CatchupPlayback'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:2037:40 Unresolved reference 'CatchupPlayback'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/live/LiveViewModel.kt:2038:40 Unresolved reference 'CatchupPlayback'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt:379:56 Unresolved reference 'ResumePositionSaver'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt:952:29 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/movies/MovieViewModel.kt:956:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:55:28 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:81:12 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:89:42 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:89:67 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:91:64 Unresolved reference 'focused'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:98:19 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:106:37 Argument type mismatch: actual type is 'Char', but 'Int' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:107:62 Argument type mismatch: actual type is 'Char', but 'Int' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:108:61 Argument type mismatch: actual type is 'Char', but 'Int' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:109:48 Assignment type mismatch: actual type is 'Char', but 'Int?' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:115:29 Function invocation 'size(...)' expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:115:29 None of the following candidates is applicable:
+
+fun Modifier.size(size: Dp): Modifier:
+  Candidate 'fun Modifier.size(size: Dp): Modifier' is inapplicable because of a receiver type mismatch.
+
+fun Modifier.size(width: Dp, height: Dp): Modifier:
+  Candidate 'fun Modifier.size(width: Dp, height: Dp): Modifier' is inapplicable because of a receiver type mismatch.
+
+fun Modifier.size(size: DpSize): Modifier:
+  Candidate 'fun Modifier.size(size: DpSize): Modifier' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:123:22 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:123:28 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:123:40 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:124:39 Unresolved reference 'soundOnly'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:125:35 Unresolved reference 'canAddTile'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:126:41 Unresolved reference 'addTile'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:126:58 Unresolved reference 'focus'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:126:70 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:131:46 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:131:52 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:131:64 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:131:73 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:131:73 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:132:47 Unresolved reference 'giveSoundTo'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:133:51 Unresolved reference 'setSoundOnly'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:133:75 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:133:85 Unresolved reference 'soundOnly'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:134:54 Too many arguments for 'fun StringBuilder.clear(): StringBuilder'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:143:12 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:150:16 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:150:22 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:151:25 Unresolved reference 'focused'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:166:55 Unresolved reference 'focus'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:182:34 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:183:43 Unresolved reference 'giveSoundTo'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:191:28 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:192:28 Unresolved reference 'refusal'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:197:36 Unresolved reference 'pool'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:198:33 Property delegate must have a 'getValue(Nothing?, KProperty0<??? (Unknown type for type parameter T)>)' method. None of the following functions is applicable:
+fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:198:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:198:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:199:29 Property delegate must have a 'getValue(Nothing?, KProperty0<??? (Unknown type for type parameter T)>)' method. None of the following functions is applicable:
+fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:199:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:199:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:201:36 Unresolved reference 'soundOnly'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:229:44 Unresolved reference 'name' on receiver of type 'Any'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:229:66 Unresolved reference 'audible'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:232:18 Unresolved reference 'deviceLimit'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/multiview/MultiviewScreen.kt:241:36 Candidate 'fun StreamGrant.Refused.displayText(res: Resources): String' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt:384:56 Unresolved reference 'ResumePositionSaver'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt:484:29 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/series/SeriesViewModel.kt:488:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/EpgSemiAutoSync.kt:6:30 Unresolved reference 'refreshEpgSource'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/EpgSemiAutoSync.kt:35:22 Unresolved reference 'refreshEpgSource'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/EpgSemiAutoSync.kt:35:74 Cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/EpgSemiAutoSync.kt:35:77 Cannot infer type for value parameter 'count'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/EpgSourceRow.kt:74:35 Unresolved reference 'Waiting'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/LocalSyncViewModel.kt:216:90 No parameter with name 'from' found.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt:51:43 Unresolved reference 'settings_line_verify_mpv_certificates'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt:85:35 Unresolved reference 'settings_line_saved_tracks'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/SettingsHelpTable.kt:126:35 Unresolved reference 'settings_title_saved_tracks'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt:533:23 Unresolved reference 'observeTrackCount' on receiver of type 'PlaybackPrefsStore'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/SettingsViewModel.kt:535:68 Unresolved reference 'clearTracks' on receiver of type 'PlaybackPrefsStore'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:205:86 Unresolved reference 'settings_reset_saved_tracks'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:205:124 Unresolved reference 'settings_reset_saved_tracks_description'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:1387:45 Unresolved reference 'settings_reset_saved_tracks'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:1388:44 Unresolved reference 'settings_reset_saved_tracks_description'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:1946:45 Unresolved reference 'settings_reset_saved_tracks_confirm'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt:1947:51 Unresolved reference 'settings_reset_saved_tracks_confirm_description'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:295:25 Unresolved reference 'liveNext' on receiver of type 'PlaybackSession'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:298:29 Unresolved reference 'liveNext' on receiver of type 'PlaybackSession'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:363:22 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:363:68 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:363:84 Null cannot be a value of a non-null type 'uninferred T (of fun <T> mutableStateOf)'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:45 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:45 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:45 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:49 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:54 Unresolved reference 'pool'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:368:67 Unresolved reference 'audible'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:382:26 Property delegate must have a 'getValue(Nothing?, KProperty0<??? (Unknown type for type parameter T)>)' method. None of the following functions is applicable:
+fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:382:29 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:382:29 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:384:39 Unresolved reference 'releaseAll'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:606:20 Unresolved reference 'releaseAll'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:707:41 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:715:16 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1235:58 Unresolved reference 'playRequested' on receiver of type 'PlaybackEngine'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1236:58 Unresolved reference 'playRequested' on receiver of type 'PlaybackEngine'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1725:18 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1725:18 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1725:18 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1725:24 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1761:41 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1761:64 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1761:85 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1761:85 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1761:89 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1762:34 Argument type mismatch: actual type is '(LiveKey) -> Unit', but '(LiveKey) -> Unit' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1763:35 Argument type mismatch: actual type is '() -> Unit', but '() -> Unit' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1769:40 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt:1769:63 Unresolved reference 'channel'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:15:28 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:32:22 Unresolved reference 'MultiviewGrid'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:49:29 Argument type mismatch: actual type is 'String', but 'List<Long?>' was expected.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:49:37 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:49:50 Unresolved reference 'it'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:25 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:25 Candidate 'fun <T, R> T.let(block: (T) -> R): R' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:64 Unresolved reference 'tiles'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:76 Unresolved reference 'it'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/SealedPlaybackEffect.kt:63:125 Inapplicable candidate(s): fun StringBuilder.clear(): StringBuilder
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/shell/components/SettingsScreen.kt:844:44 Unresolved reference 'settings_verify_mpv_certificates_description'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/player/MpvVideoSurface.kt:204:56 Unresolved reference 'hasAttachedSurface' on receiver of type 'LivePreviewEngine'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/player/RecordingConflict.kt:55:93 Candidate 'suspend fun Collection<Job>.joinAll(): Unit' is inapplicable because of a receiver type mismatch.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/player/RememberPlayRequested.kt:11:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/player/RememberPlayRequested.kt:11:45 Unresolved reference 'playRequestedUpdates' on receiver of type 'PlaybackEngine'.
+e: file:///home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/player/RememberPlayRequested.kt:12:65 Unresolved reference 'playRequested' on receiver of type 'PlaybackEngine'.
+
+> Task :app:compileStandardDebugKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798377801552.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/tv/tv/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileStandardDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: DELEGATE_SPECIAL_FUNCTION_NONE_APPLICABLE
+       Kotlin compiler error
+         Property delegate must have a 'getValue(Nothing?, KProperty0<*>)' method. None of the following functions is applicable:
+         fun FloatState.getValue(thisObj: Any?, property: KProperty<*>): Float
+         fun DoubleState.getValue(thisObj: Any?, property: KProperty<*>): Double
+         fun IntState.getValue(thisObj: Any?, property: KProperty<*>): Int
+         fun LongState.getValue(thisObj: Any?, property: KProperty<*>): Long
+         fun <T> State<T>.getValue(thisObj: Any?, property: KProperty<*>): T
+         Location: /home/runner/work/tv/tv/app/src/main/java/tv/own/owntv/features/downloads/DownloadsScreen.kt:420
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 28s
+21 actionable tasks: 21 executed
+Configuration cache entry stored.
