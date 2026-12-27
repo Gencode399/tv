@@ -11,7 +11,6 @@ import tv.own.owntv.core.database.dao.RecordingDao
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 
 /**
@@ -21,10 +20,9 @@ import kotlinx.coroutines.launch
  * user is being offered the swap, and [stopAndRetry] is the act behind the first button.
  */
 class RecordingConflict internal constructor(
-    private val onStopAndRetry: (retry: () -> Unit) -> Unit,
+    private val onStopAndRetry: () -> Unit,
 ) {
-    /** [retry] runs once every recording has let go of its connection. */
-    fun stopAndRetry(retry: () -> Unit) = onStopAndRetry(retry)
+    fun stopAndRetry() = onStopAndRetry()
 }
 
 /**
@@ -48,12 +46,11 @@ fun rememberRecordingConflict(error: PlaybackFailure?): RecordingConflict? {
     val scope = remember { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     val ids = active.keys.toList()
     return remember(ids) {
-        RecordingConflict { retry ->
+        RecordingConflict {
             // Stop every running recording, not merely the first: the user asked to watch, and
             // leaving a second one holding the connection would fail again for the same reason.
             scope.launch {
-                ids.mapNotNull { id -> recordingDao.getById(id)?.let { manager.stop(it) } }.joinAll()
-                retry()
+                ids.forEach { id -> recordingDao.getById(id)?.let { manager.stop(it) } }
             }
         }
     }

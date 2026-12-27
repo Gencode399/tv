@@ -178,16 +178,7 @@ class DownloadsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
 
     fun setDownloadRoot(path: String) {
-        viewModelScope.launch { _pickedFolder.value = downloadManager.setDeviceRoot(path) }
-    }
-
-    private val _pickedFolder = MutableStateFlow<tv.own.owntv.core.storage.PickedFolder?>(null)
-
-    /** What became of the folder just picked, until the user has read it ([folderNoticeRead]). */
-    val pickedFolder: StateFlow<tv.own.owntv.core.storage.PickedFolder?> = _pickedFolder.asStateFlow()
-
-    fun folderNoticeRead() {
-        _pickedFolder.value = null
+        viewModelScope.launch { downloadManager.setDeviceRoot(path) }
     }
 
     private val _lastPlayedId = MutableStateFlow<Long?>(null)

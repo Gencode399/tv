@@ -28,7 +28,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalLayoutDirection
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
@@ -60,8 +59,6 @@ import tv.own.owntv.ui.components.TextInputDialog
 import tv.own.owntv.ui.components.trapVerticalFocusExit
 import tv.own.owntv.core.customize.MoveKind
 import tv.own.owntv.core.customize.SpanSelector
-import tv.own.owntv.core.i18n.HorizontalDirection
-import tv.own.owntv.core.i18n.arrow
 
 /**
  * Settings → Customize Categories & Items: hide / rename / reorder categories per section, and unhide
@@ -650,7 +647,7 @@ private fun CategoryRow(
             text = stringResource(R.string.settings_customize_description),
             hints = listOf(
                 stringResource(R.string.common_ok) to stringResource(R.string.settings_key_open),
-                HorizontalDirection.END.arrow(LocalLayoutDirection.current) to stringResource(R.string.settings_key_actions),
+                "▶" to stringResource(R.string.settings_key_actions),
                 stringResource(R.string.common_back) to stringResource(R.string.common_nav_settings),
             ),
             extra = { StageActionColumn(actions, focusRequester, actionsFocus) },
@@ -659,7 +656,7 @@ private fun CategoryRow(
         modifier = Modifier
             .focusRequester(focusRequester)
             .then(if (upFocusRequester != null) Modifier.upTo(upFocusRequester) else Modifier)
-            .focusProperties { end = actionsFocus }
+            .focusProperties { right = actionsFocus }
             .onFocusChanged { if (it.isFocused) onRowFocused() },
     )
 }

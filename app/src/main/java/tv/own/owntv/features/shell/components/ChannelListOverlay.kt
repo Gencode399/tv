@@ -42,7 +42,6 @@ import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.i18n.HorizontalDirection
-import tv.own.owntv.core.i18n.arrow
 import tv.own.owntv.core.i18n.horizontalDirection
 import tv.own.owntv.core.parser.XtEpgEntry
 import tv.own.owntv.features.home.relativeLastWatchedLabel
@@ -101,7 +100,6 @@ fun ChannelListOverlay(
     }
     BackHandler { onDismiss() }
 
-    val outward = if (alignEnd) HorizontalDirection.END else HorizontalDirection.START
     val shade = tv.own.owntv.ui.theme.stageTone(Color(2, 5, 6), Color(244, 247, 245))
     Box(
         modifier = modifier
@@ -126,14 +124,14 @@ fun ChannelListOverlay(
             showNumbers = showNumbers,
             watchedAt = watchedAt,
             onMinute = onMinute,
-            outward = outward,
+            outward = if (alignEnd) HorizontalDirection.END else HorizontalDirection.START,
             // Pushing outward from the Start panel opens categories when they are wired; pushing outward
             // from the End panel closes it. Back always closes.
             onOutward = if (!alignEnd && onOpenCategories != null) onOpenCategories else onDismiss,
-            // Multiview's picker, on the end side, goes back to categories.
+            // Outward is ◀ on the left sheet, ▶ on the right one (Multiview's picker goes back to categories).
             outwardHint = when {
-                onOpenCategories != null -> outward.arrow(LocalLayoutDirection.current) to stringResource(R.string.content_category_browser_title)
-                alignEnd -> outward.arrow(LocalLayoutDirection.current) to stringResource(R.string.content_close)
+                onOpenCategories != null -> (if (alignEnd) "▶" else "◀") to stringResource(R.string.content_category_browser_title)
+                alignEnd -> "▶" to stringResource(R.string.content_close)
                 else -> null
             },
             modifier = Modifier

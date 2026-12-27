@@ -5,7 +5,7 @@
 
 ## Ne var?
 
-- **OwnTV arayüzü** (GPLv3, https://github.com/ahXN00/OwnTV @ `6e73d58`): Home/Live/Guide/More,
+- **OwnTV arayüzü** (GPLv3, https://github.com/ahXN00/OwnTV @ tag v5.2.3 (`fcbea64`)): Home/Live/Guide/More,
   kumandaya uygun Compose TV ekranları, ExoPlayer + libmpv motorları.
 - **Uydu (DVB-S/S2) tarama — internetsiz:** More → **Uydu (DVB)** → "Tarama ve Kanal Sıralama".
   Türksat 42E / Hotbird 13E / Astra 19.2E / Eutelsat 7E transponder listesiyle tarar

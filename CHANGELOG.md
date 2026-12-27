@@ -8,66 +8,6 @@
 > issues and pull requests) and **Thanks:** (community contributors), each left out when empty. The
 > detail is in the commit itself. Sections before v5.2.2 keep their old form.
 
-## v5.2.4 — unreleased
-
-### ✨ New features
-- **Voice search works from the search boxes and can listen without leaving OwnTV** `76fd8133`
-- **Settings: reset saved track choices, and one subtitle size for both players** `a50e3939`
-- **Saved audio and subtitle choices can be counted and reset** `ahXN00/OwnTV_Core@f91ce3d9`
-
-### 🐛 Fixes
-- **In right-to-left languages the remote arrows follow the menus and their hints** `034df1c9`
-- **Multiview starts the same channels again after Home and reconnects each tile** `dfeb4727` `ahXN00/OwnTV_Core@033a36df`
-- **Watch from start follows the player choice and hidden channels stay out of the guide** `0c19de11` `ahXN00/OwnTV_Core@4d551e4c`
-- **Programme reminders reach every screen and wait while you enter a PIN** `134ce898`
-- **A series plays into the next season and keeps the right episode in history** `1fca8ebc` `ahXN00/OwnTV_Core@e3497a97`
-- **Setup keeps its buttons on short screens and shows only the zoom levels that fit** `16598c91`
-- **A full drive leaves a playable recording and a failed refresh still shows the guide counts** `18f6dbc9` `ahXN00/OwnTV_Core@e4ffa3cc`
-- **First setup can take the profile and its PIN from another device** `ahXN00/OwnTV_Core@ba914408`
-- **Playlist addresses hide the login even in the short form of an M3U link** `ahXN00/OwnTV_Core@d1ed8d91`
-- **Settings: "Check certificates on mpv" explains what it does** `2270ff4f`
-- **The subtitle preview ends a line that does not fit with dots** `54b04513`
-- **EPG sources keep showing the stored guide while it refreshes** `d3389147`
-- **Typing a channel number works with channel numbers hidden** `fe37d049`
-- **A paused film no longer overwrites the place you reached on another device** `90305e10` `ahXN00/OwnTV_Core@8a5e19f4`
-- **A guide download that breaks off says so in the app's own words** `ahXN00/OwnTV_Core@90432bf8`
-- **The question before deleting a playlist says that its favorites and history go too** `ahXN00/OwnTV_Core@eb48e54f`
-- **Settings help says what the app really does, in every language** `ahXN00/OwnTV_Core@4561279f`
-- **A guide that stops before its first programme is loaded again instead of counting as done** `ahXN00/OwnTV_Core@3a5a2102`
-- **A guide address restored without its login says so instead of being asked for** `ahXN00/OwnTV_Core@9c2d648c`
-- **A guide refresh no longer loses programmes when the server answers badly** `ahXN00/OwnTV_Core@89cf6fad`
-- **Showing channel numbers and typing them are two separate choices** `ahXN00/OwnTV_Core@70d98ec3`
-- **Audio sync, pre-buffer and hardware decoding changed while something plays do the right thing** `ahXN00/OwnTV_Core@8ac47be8`
-- **Deleting a playlist also removes its favourites and history, and unused subtitles are cleaned up** `ahXN00/OwnTV_Core@393f036f`
-- **A backup without a password no longer holds your playlist login** `ahXN00/OwnTV_Core@43fb3d41`
-- **A download folder that cannot be used is said at once** `872bd846`
-- **The picture comes at once after a 4K channel changes its place on the screen** `8281acfd`
-- **Retry tunes a channel again as a whole, Pause works while something loads, and Next on a media card changes the channel** `90366f87`
-- **Pause while a film starts on ExoPlayer is kept, and Play during a zap leaves the old channel alone** `ahXN00/OwnTV_Core@9f62b8ae`
-- **An interrupted recording keeps the time it ended** `ahXN00/OwnTV_Core@4c103de1`
-- **A recording in a picked folder is named after what is inside it** `ahXN00/OwnTV_Core@cf75b066`
-- **4K channels with Dolby 5.1 no longer play too slowly when the app decodes the sound** `ahXN00/OwnTV_Core@2a367c2e`
-- **A live channel on mpv comes back by itself after a longer connection loss** `ahXN00/OwnTV_Core@22077ac5`
-- **Pause pressed while a catch-up programme's address is fetched is kept** `ahXN00/OwnTV_Core@4c53686e`
-- **A 4K channel that stutters after going back to full screen recovers** `ahXN00/OwnTV_Core@ac6a8b81`
-- **Next on a headset or media card changes the live channel, and Play/Pause buttons show Pause while loading** `ahXN00/OwnTV_Core@9ae3ca07`
-- **Pause pressed while a live channel is still opening is kept** `ahXN00/OwnTV_Core@cb1cdfe8`
-- **A stopped recording frees its channel at once, and an interrupted one on a server is kept** `ahXN00/OwnTV_Core@498ecb1d`
-- **DASH channels are recorded without holes, and a picture and sound pair is never lost** `ahXN00/OwnTV_Core@21700551`
-- **Timers follow a moved programme, downloads send the playlist's headers, and a folder is tested when picked** `ahXN00/OwnTV_Core@a7ad4d56`
-- **Retry tunes a live channel again as a whole, and Pause works while a channel or film still loads** `ahXN00/OwnTV_Core@969411e6`
-- **Recordings and rewind read HLS the same way, and recordings survive drops, FAT32 drives and separate sound** `ahXN00/OwnTV_Core@b8296557`
-- **Pause and rewind live: a channel opened twice at once shares one connection** `ahXN00/OwnTV_Core@0aaa950b`
-- **ExoPlayer live: volume, tracks and quality survive every restart, slow servers get time, one sound repair per channel** `ahXN00/OwnTV_Core@c3a3abd1`
-- **Rewind of a live channel goes on for streams that never flag their keyframes** `ahXN00/OwnTV_Core@adee1713`
-- **A radio channel opened from the muted preview plays at once** `ahXN00/OwnTV_Core@64b7554c`
-- **Sound only stays on when a channel moves to the other engine by itself** `ahXN00/OwnTV_Core@f671e42d`
-- **mpv, films and engine switches: surface, speed, pause and place stay right; playlist links, RTSP and Dolby Vision 7 play** `ahXN00/OwnTV_Core@fba2f47d`
-
-**Closed:** issues #429, #434, #435, #436 · PRs #430, #431, #437
-
-**Thanks:** @FarisZR, @LinconEduardo
-
 ## v5.2.3 — 2026-12-18
 
 **Database v58**

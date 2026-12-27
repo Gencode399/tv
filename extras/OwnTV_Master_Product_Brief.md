@@ -56,8 +56,7 @@ Each engine is chosen automatically by content type, with fallback between them.
   still gets both its `.m3u8` and `.ts`). Defaults differ deliberately: Live starts on ExoPlayer,
   VOD on mpv. Overridable **per playlist**.
 - **Per-item toggle** — the **⇄ MPV/EXO** pill pins a channel or a film to the other engine and
-  remembers it, in both directions. A pin always outranks the setting; only an RTSP,
-  RTMP, UDP or RTP address goes to mpv regardless, as ExoPlayer cannot open it.
+  remembers it, in both directions. A pin always outranks the setting.
 - **Track memory** — the audio and subtitle language picked in the player is remembered per
   channel, film and series (per profile), on both engines.
 - **Per-playlist provider quirks** — catch-up time zone, "give up after" time and an HTTP Referer
@@ -66,7 +65,7 @@ Each engine is chosen automatically by content type, with fallback between them.
 - **The fallback ladder** — a failing live channel walks up to four rungs, each tried once:
   `ExoPlayer+HLS → ExoPlayer+TS → mpv+HLS → mpv+TS`, or the same list led by mpv. **Give up on a
   channel after** (15/30/60 s or Never, default 30 s) bounds the whole tune; provider-requested
-  back-off waits are not charged against it. **Retry** on the error screen runs the whole tune again.
+  back-off waits are not charged against it.
 - **VOD fallback is never remembered** — every film starts on the engine you chose.
 - **Reset saved player choices** forgets every per-item pin in one step.
 - **Protected (DRM) playback** — Widevine and ClearKey over DASH and HLS, read from the playlist's
@@ -131,12 +130,11 @@ Each engine is chosen automatically by content type, with fallback between them.
 Independent **font, scale, colour, position and background** across mpv, ExoPlayer and the app-drawn
 overlay; *Default* preserves authored styling. **Preferred audio/subtitle language** (per profile, 50
 languages, plus **Original language** for audio — TMDB's original language of the film or series,
-else the stream's main track) selects the matching track on both engines. **Subtitle size** sets both engines at once; it is
-stored per engine, with a row for each, because the two render the same multiplier at visibly different sizes.
+else the stream's main track) selects the matching track on both engines. Subtitle size is stored per engine, because the two render the same
+multiplier at visibly different sizes.
 
 External subtitles come from **OpenSubtitles** (own account, remote sign-in by QR + PIN) or a
-**local file**, with a timing row in the Subtitles menu (◀ ▶ 0.1 s, OK = back to zero). Downloaded ones are
-removed after 180 days without use, except those of downloaded titles.
+**local file**, with a timing row in the Subtitles menu (◀ ▶ 0.1 s, OK = back to zero).
 
 **Skip intro, recap, end credits and preview** come from **TheIntroDB** (by the title's TMDB id, asked
 from the device, optional personal key, kept in memory only). Per part: Off, a button, or skip
@@ -161,11 +159,8 @@ from; **Left again** opens a two-pane browser without leaving full screen — Li
 sheet (Favorites, Recently watched, Catch-up, All channels and every group) beside the chosen
 category's channels. OK on a category changes the right-hand list; Right / Left move between the
 panes; OK on a channel plays it; Back closes both. Browsing never tunes or changes the CH± list —
-only the channel picked arms it from its list. A channel picked outside a list (Recently watched, the
-last channel, a Multiview tile) keeps the current CH± list when that holds it, else takes its own
-category's. **Right** shows the last 30 channels with when each was watched. All three are Stage glass
-sheets at the screen edge, and CH+/CH− page through them. Typing a **channel number** tunes it directly,
-with the numbers shown or hidden.
+only the channel picked arms it from its list. **Right** shows the last 30 channels with when
+each was watched. All three are Stage glass sheets at the screen edge, and CH+/CH− page through them. Typing a **channel number** tunes it directly.
 
 ### 2.7 Resume, auto-play and the mini-player
 
@@ -340,14 +335,12 @@ hiding a provider category no longer empties custom categories. Custom categorie
 player's channel list and the Multiview picker. A typed category search is kept while a channel plays;
 Back in the list clears it.
 
-Search covers Live, Movies and Series together (3.2). Where the device has a speech recogniser and a
-microphone, every search field wide enough for it has a **voice search** button. OwnTV listens itself
-through the recogniser service, only after that press, and keeps no recording; Android asks for the
-microphone permission on the first press, and refusing it leaves the recogniser's own screen. Live TV
-reopens on the category you last used, with focus on the last channel. **App startup** is per profile:
-Home, last channel, the last channel in the TV Guide or Live TV, Live Favorites, or one chosen channel.
-**Auto start** (device-wide, off by default) opens OwnTV when the TV boots or wakes from sleep; it needs
-"Display over other apps", and a profile with a PIN is locked again on every wake.
+Search covers Live, Movies and Series together (3.2), with voice search where the device has a speech
+recogniser. Live TV reopens on the category you last used, with focus on the last channel. **App
+startup** is per profile: Home, last channel, the last channel in the TV Guide or Live TV, Live
+Favorites, or one chosen channel. **Auto start** (device-wide, off by default) opens OwnTV when the TV
+boots or wakes from sleep; it needs "Display over other apps", and a profile with a PIN is locked
+again on every wake.
 
 ---
 
@@ -370,20 +363,15 @@ Home, last channel, the last channel in the TV Guide or Live TV, Live Favorites,
   list, and Provider/A–Z follow Live TV's order with moved channels in their place; *Show → Channels without guide* and *Show → Video preview* (off shows the channel's logo
   instead of playing it; kept in backups).
 - **Programme reminders** — at the chosen lead time (5 min by default) OwnTV asks to switch, over any
-  screen including the player, or switches, or only notifies. It waits behind a PIN prompt and in
-  picture-in-picture.
+  screen including the player, or switches, or only notifies.
 - The grid reloads only once a guide sync finishes, instead of rebuilding every ~25 s during one.
 - **Catch-up TV** — replay programmes that already aired, up to 7 days, seekable. **Live rewind**
-  scrubs the live stream on archive-capable channels, and goes on by itself when the provider ends a
-  piece of its archive. A channel's **Archive** (channel menu, or the
+  scrubs the live stream on archive-capable channels. A channel's **Archive** (channel menu, or the
   player's catch-up button) is its Program details page with a days panel reaching as far back as the
   archive, each past programme playable from its start. On a channel with **no guide at all** the same
   entries open **Go back to…**, which jumps straight to a time, with an exact day/hour/minute picker
   clamped to the archive window.
   A **Catch-up category** in Live TV lists every channel that advertises an archive.
-  **Play catch-up in** (OwnTV, an external player, or ask) is one rule in core for every "Watch from
-  start"; protected channels always play in OwnTV. How far back an archive goes is one rule too: the
-  playlist's own number of days, 7 when it gives none.
 - **Pause and rewind live TV** (local timeshift, opt-in) — a channel without catch-up is saved on the
   device while it is watched full screen (15–60 min, always ≥ 1 GB free) and played from that copy, so it
   can be paused and rewound like an archive channel. The copy is the only provider connection; it is kept
@@ -398,9 +386,6 @@ Home, last channel, the last channel in the TV Guide or Live TV, Live Favorites,
   A **guide time offset** corrects a feed published in another time zone, globally or per channel.
 - **Several XMLTV feeds:** the order in EPG Sources is the guide priority — where two feeds list one
   channel, the higher one is drawn and a lower one only fills its gaps.
-- **A refresh never costs the guide** — nothing stored is removed unless the whole feed arrived, so an error
-  page, an empty answer or a cut-off download leaves it as it was. Finished programmes stay seven days on
-  catch-up channels, also when the feed stops listing them.
 - **Multiple XMLTV feeds** merge into one guide. Opt-in: importing a playlist does not auto-download
   its guide. Each feed can use its own channel logos and has its own auto-refresh interval. Feeds may
   be plain XML, `.gz` or `.xz`.
@@ -416,29 +401,19 @@ Home, last channel, the last channel in the TV Guide or Live TV, Live Favorites,
 Record from the **Guide** (following the programme's times, with padding), from the **channel list**,
 or from the **player**, on live channels. **Record every showing** sets a standing rule for that
 programme on that channel; every rule is listed at the top of **Downloads → Recordings**, where it
-can be stopped; a showing the guide moves takes its timer along. A catch-up programme can be saved from
-the provider's archive. Recordings
+can be stopped. A catch-up programme can be saved from the provider's archive. Recordings
 appear in **Downloads → Recordings** with duration, size and full path. Padding (start early, keep
 going after the end) and keeping one stream free are set in Watching & recording → Recording.
 
 A recording costs one of the playlist's connections and says so before it starts. A timer booked
 across a reboot is repaired on the next launch.
 
-A dropped connection does not end a recording: OwnTV reconnects until the programme is over and leaves
-out what the provider sends twice. Most channels are saved as `.ts`; fragmented MP4 and DASH channels as
-`.mp4`, where separate picture and sound are joined at the end — or at a later start, if the app was
-stopped or the drive was full. On a FAT32 drive a recording goes on in a further file before the 4 GB
-limit, listed as an entry of its own, "Title (2)". A recording cut short by a full drive is kept, plays,
-and says why it is short. DRM-protected and scrambled channels, and separate sound that cannot be
-joined, are refused with a reason.
-
 ### 5.2 Multiview
 
 Up to four live channels at once, entered from the player or by marking channels with **Add to
 Multiview**. One tile carries the sound at a time; **sound only** gives up a tile's picture and keeps
 its commentary. A tile that cannot start explains why rather than sitting blank. Leaving the grid
-stops everything; Home stops the tiles and coming back tunes the same channels again. The tile rules are
-one class in core for both apps.
+stops everything.
 
 Tiles draw through a **TextureView**, not a SurfaceView: a device has very few hardware video planes
 and several have exactly one, so a second SurfaceView would get audio and no picture.
@@ -481,9 +456,7 @@ repeat, and an ambient display. Local resume belongs to the active profile and s
 Offline downloads for films and episodes (never live channels) — singly or a whole season — with
 pause, resume, retry, delete and play in an external player, shown on the Downloads screen (3.2) with
 live speed and time left. Downloads continue when the app leaves the screen. The download folder is
-the user's choice (USB volumes included), each kind in a fixed subfolder: Movies, Series, TV. A picked
-folder is tested by writing a file; one that refuses it is not taken. On Android 10 and older the app's own
-folder on a USB drive or SD card is used instead, and the user is told.
+the user's choice (USB volumes included), each kind in a fixed subfolder: Movies, Series, TV.
 Removing the target USB stick marks that download failed rather than losing it silently.
 
 ---
@@ -506,25 +479,23 @@ their group.
 |---|---|
 | **Quick** | The user's pinned rows |
 | **Profile** | Profiles, Add a profile, kids mode and PIN per profile |
-| **Sources & guide** | Playlists, EPG sources · EPG time offset, Programme reminders, Reminder time, Guide days to keep, Catch-up (time zone, Play catch-up in; time zone also per playlist) |
+| **Sources & guide** | Playlists, EPG sources · EPG time offset, Programme reminders, Reminder time, Guide days to keep, Catch-up time zone (+ per playlist) |
 | **Appearance** | Theme, Accent color, Focus highlight, Glass & background, Ambient Glow (Dark + Glass off only), Fonts & text size, Popup size, UI zoom, Animations, Date, time & weather — with a live Home preview |
 | **Layout** | Navigation, Live TV layout, Live TV opens in, Movies & Series layout, Panel widths, Guide column widths, Browsing & lists, Home screen, Long-press menus, Remote shortcuts |
 | **Content & metadata** | Customize categories & items; Metadata: TMDB, TheIntroDB; Subtitles: OpenSubtitles |
 | **Player** | Live TV / Movies & Series player (+ per playlist), saved choices, External player · Film buffer, Network timeout, Reconnect attempts |
 | **Picture** | Hardware decoding, Prefer SDR, Maximum video quality, Tunneled playback, Default zoom, saved zoom · Auto frame rate, Pause during the switch, Match resolution, Free frame timing |
-| **Sound & subtitles** | Default volume, Surround, Dolby/DTS passthrough, Night mode, Volume leveling, Audio sync (+ saved) · Preferred audio / subtitle language, saved track choices, Subtitle appearance |
+| **Sound & subtitles** | Default volume, Surround, Dolby/DTS passthrough, Night mode, Volume leveling, Audio sync (+ saved) · Preferred audio / subtitle language, Subtitle appearance |
 | **Live TV** | Channel numbers, Live preview, Preview audio, OK previews first, Pause and rewind live TV, Rewind length, Resume a saved channel, Left and right rewind · Live latency, Pre-buffer, Give up after (each + per playlist) |
 | **Watching & recording** | Seek step, Live rewind step, Resume playback, Auto-play next episode · Multiview, Max tiles, Mini-player, Picture-in-picture when leaving the app · Recording: keep one stream free, record what I'm watching, start early, keep going after the end · Profile (the one in use): Save watch history (Live TV / Movies / Series, in the panel), Allow downloads |
 | **App** | Language, App icon, Accent-colored logo, App startup, Auto start on boot / on wake-up, Check for updates (+ on startup) · Proxy, DNS · Measured stream stats, Detailed playback logging |
 
-- **Playback preferences** — saved zoom, volume and track-choice counts and resets follow the active
-  profile. All profiles share saved audio sync for a stream, and a remembered delay outranks the global
-  **Audio sync**. Output latency stays on the device. Both engines
+- **Playback preferences** — saved zoom and volume counts and resets follow the active profile.
+  All profiles share saved audio sync for a stream. Output latency stays on the device. Both engines
   support Prefer SDR. Only ExoPlayer uses custom DNS for playback. The audio menu explains when
   hardware tunneling prevents a saved delay from taking effect.
 - **Channel numbers** — the Live TV switch covers the Guide, previews, player cards, menus, Search,
-  Sports, Home and the startup picker. It only shows or hides them; typing one has its own switch, **Number
-  keys tune channels**.
+  Sports, Home and the startup picker.
 - **Appearance** — any accent colour (presets, hex, a saturation square and hue bar as separate focus
   stops, live re-tint, Cancel restores), a separate **focus highlight**, one font family for the app and
   popups (**Plus Jakarta Sans** by default), main and popup text sizes, popup size and UI zoom stepped
@@ -540,7 +511,7 @@ their group.
 - **Ambient Glow** — a separate radiance (optionally pulsing) for the solid interface, offered only
   with the explicit Dark theme while Glass is off.
 - **Remote Shortcuts** — short and long presses of spare colour, number, channel and media keys
-  mapped to 28 actions. Essential keys stay protected; the shipped CH+/− paging remains the default.
+  mapped to 26 actions. Essential keys stay protected; the shipped CH+/− paging remains the default.
   **Player buttons** on the same page: what holding or pressing OK opens in the full-screen player,
   swapped channel up/down, number keys on or off, and what D-pad Up/Down do (change channel, controls and
   recently watched, or nothing); every default is the player's own behaviour.
@@ -558,8 +529,7 @@ their group.
 A fresh installation opens with a **language selector before Get Started**. English plus 25 packaged
 translations; further requested languages stay catalogue-only until they reach the reviewed
 readiness threshold. Every wizard step shares one frame (lockup, step dots, glass panel, Back / Next,
-key hints); on a short screen the content scrolls while the buttons stay in place, and a large UI zoom is
-held to what fits. The first run is welcome (which carries the language selector) → display (UI zoom and
+key hints). The first run is welcome (which carries the language selector) → display (UI zoom and
 font steppers, app icon picker, a sample row) → disclaimer → **Set up OwnTV** → profile → **add a
 playlist** → the import → **All set**, whose **Add a TV guide** opens Settings → EPG sources → Add once
 the shell is up. **Set up OwnTV** offers three routes, not two: create a profile, restore a backup
@@ -570,13 +540,12 @@ Xtream password off the D-pad: it hands the form to a phone over Wi-Fi. The same
 pages are reached from Settings → Playlists → Add later, so the choice is never a first-run-only
 opportunity.
 
-App language is independent of profiles and of the separate TMDB metadata language, and survives restart
-and backup/restore. Locale-aware plurals, dates, times, numbers, RTL navigation, font fallback and
-English fallback apply across the interface, notifications, launcher text, companion pages, player
-messages and diagnostics — without changing playback or sync behaviour. In a right-to-left language the
-D-pad and its key hints follow the reading direction; the guide's timeline and the seek bar stay left to
-right. A generated locale catalogue, six resource domains, Hosted Weblate contribution paths, tooling
-tests and CI checks protect placeholders, plural forms, formatting, overflow and release packaging.
+App language is independent of profiles and of the separate TMDB metadata language, and survives
+restart and backup/restore. Locale-aware plurals, dates, times, numbers, RTL navigation, font
+fallback and English fallback apply across the interface, notifications, launcher text, companion
+pages, player messages and diagnostics — without changing playback or sync behaviour. A generated
+locale catalogue, six resource domains, Hosted Weblate contribution paths, tooling tests and CI
+checks protect placeholders, plural forms, formatting, overflow and release packaging.
 
 ---
 
@@ -585,8 +554,7 @@ tests and CI checks protect placeholders, plural forms, formatting, overflow and
 **Backup & Restore** writes a single `.own` container: the backup data, the background picture and the
 downloaded subtitle files. An optional **backup password** encrypts the whole container
 (AES-256-GCM, PBKDF2); without one the file is unencrypted and every secret is omitted — source and
-proxy passwords, Stalker identity, TMDB and OpenSubtitles credentials, PIN hashes — and the login inside a
-playlist or guide address becomes `***`. Restore accepts
+proxy passwords, Stalker identity, TMDB and OpenSubtitles credentials, PIN hashes. Restore accepts
 `.own` and legacy `.json` — from a file on this TV or sent from a phone (**Remote**) — detected by
 content rather than extension, and **merge-restore remaps
 every id** the file carries. Sources are matched on type + URL + username; a Stalker portal on type + URL + MAC.

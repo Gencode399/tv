@@ -384,7 +384,7 @@ internal fun RemoteFilesPane(
             )
             if (shownRoot != null) StageSearchField(query, { query = it }, stringResource(R.string.common_search),
                 // Inside a server the remote's Back goes up; an empty folder's focus waits here.
-                fieldModifier = Modifier.widthIn(max = 260.mpx).focusRequester(headerFocus))
+                Modifier.widthIn(max = 260.mpx).focusRequester(headerFocus))
         }
         when {
             contents?.result?.isFailure == true -> {

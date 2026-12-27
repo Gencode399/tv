@@ -6,7 +6,7 @@ Birleşik uygulama **GPLv3** altında dağıtılır; `LICENSE` dosyası aynen ko
 ## OwnTV (arayüz + uygulama iskeleti)
 
 - Repo: https://github.com/ahXN00/OwnTV
-- Alınan commit: `6e73d58bfdbd2015930662e2a7e31f6a2caeecfd`
+- Alınan commit: `fcbea647788d5ecb46c97b0c90c0edda70be66b7` (tag v5.2.3)
 - Lisans: GNU GPLv3 (`LICENSE`)
 - Kullanılan: Compose for TV arayüzü (Home/Live/Guide/More ekranları), player
   motorları (libmpv + ExoPlayer, core Maven paketinden), M3U/Xtream/Stalker

@@ -462,7 +462,7 @@ private fun ItemRow(
         modifier = Modifier
             .focusRequester(focusRequester)
             .then(if (upFocusRequester != null) Modifier.upTo(upFocusRequester) else Modifier)
-            .focusProperties { end = actionsFocus }
+            .focusProperties { right = actionsFocus }
             .onFocusChanged { if (it.isFocused) onRowFocused() },
     )
 }

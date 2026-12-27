@@ -20,14 +20,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
 import tv.own.owntv.R
-import tv.own.owntv.core.i18n.HorizontalDirection
-import tv.own.owntv.core.i18n.horizontalDirection
 import tv.own.owntv.core.sports.AutoRebuild
 import tv.own.owntv.core.sports.FollowedTeam
 import tv.own.owntv.core.sports.MinQuality
@@ -313,14 +310,13 @@ private fun LeaguePicker(vm: SportsSettingsViewModel, c: SportsConfig, rowsFocus
                 }
             }
         }
-        val leaguesLayoutDirection = LocalLayoutDirection.current
         androidx.compose.foundation.layout.Column(
-            // Start arrow from a league returns to the sport it belongs to, not the nearest row (which would switch this pane).
+            // ◀ from a league returns to the sport it belongs to, not the nearest row (which would switch this pane).
             Modifier.weight(1f).fillMaxHeight().focusRequester(leaguesFocus)
                 .onPreviewKeyEvent { e ->
-                    val start = e.key.horizontalDirection(leaguesLayoutDirection) == HorizontalDirection.START
-                    if (start && e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) runCatching { sportFocus.getValue(selected).requestFocus() }
-                    start
+                    val left = e.key == androidx.compose.ui.input.key.Key.DirectionLeft
+                    if (left && e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) runCatching { sportFocus.getValue(selected).requestFocus() }
+                    left
                 }
                 .focusGroup()
                 .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(bottom = 40.mpx),

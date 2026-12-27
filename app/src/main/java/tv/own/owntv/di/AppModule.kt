@@ -196,9 +196,11 @@ val appModule = module {
     viewModelOf(::FolderSubtitleViewModel)
     viewModelOf(::DownloadsViewModel)
     viewModelOf(::RecordingsViewModel)
-    // 20 constructor parameters — spelled out like LiveViewModel, near the edge of what viewModelOf generates.
+    // 22 constructor parameters — spelled out like LiveViewModel, at the edge of what viewModelOf generates.
     viewModel {
         EpgViewModel(
+            get(),
+            get(),
             get(),
             get(),
             get(),

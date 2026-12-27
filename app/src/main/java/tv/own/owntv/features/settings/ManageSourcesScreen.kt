@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,8 +39,6 @@ import tv.own.owntv.ui.components.OwnTVIcon
 import tv.own.owntv.ui.theme.mpx
 import androidx.compose.ui.focus.onFocusChanged
 import tv.own.owntv.core.database.entity.SourceEntity
-import tv.own.owntv.core.i18n.HorizontalDirection
-import tv.own.owntv.core.i18n.arrow
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.sync.SyncCounts
 import tv.own.owntv.core.sync.SyncProgressCounts
@@ -456,8 +453,7 @@ private fun SourceRow(
             SourceType.JELLYFIN -> R.string.setup_jellyfin
             SourceType.LOCAL_BACKUP -> R.string.settings_sources_backup
         },
-        // Never the account in it: the user name and password of an M3U address are the login.
-        tv.own.owntv.core.network.HttpClient.redactUrl(source.url),
+        source.url,
     )
     val visibleCounts = if (activeSync == null) counts?.breakdownText() else activeCounts?.displayText()
     val sep = stringResource(R.string.settings_sources_details_separator)
@@ -502,7 +498,7 @@ private fun SourceRow(
             // The address on one line, the counts on the next.
             text = listOfNotNull(typeName, visibleCounts).joinToString("\n"),
             hints = listOf(
-                HorizontalDirection.END.arrow(LocalLayoutDirection.current) to stringResource(R.string.settings_key_actions),
+                "▶" to stringResource(R.string.settings_key_actions),
                 stringResource(R.string.common_back) to stringResource(R.string.common_nav_settings),
             ),
             extra = {
@@ -519,7 +515,7 @@ private fun SourceRow(
         ),
         modifier = Modifier
             .focusRequester(back)
-            .focusProperties { end = actionsFocus }
+            .focusProperties { right = actionsFocus }
             .onFocusChanged { if (it.isFocused) onFocused() },
     )
 }
