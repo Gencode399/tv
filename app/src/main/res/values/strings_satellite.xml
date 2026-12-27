@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sat_input_label">Uydu / DVB-S</string>
+    <string name="sat_setup_title">Uydu Kurulum</string>
+    <string name="sat_watch_title">Uydu Kanallari</string>
+    <string name="sat_more_title">Uydu (DVB)</string>
+    <string name="sat_more_value">Tarama · Sırala · İzle</string>
+    <string name="sat_page_title">Uydu Kanalları</string>
+    <string name="sat_page_desc">DVB-S/S2 uydu tarama internetsiz çalışır. Kanallar sisteme Live Channels girdisi olarak kaydedilir, komşu kanallar arka planda ön-isıtılır.</string>
+    <string name="sat_watch">Uydu Kanallarını İzle</string>
+    <string name="sat_open_setup">Tarama ve Kanal Sıralama</string>
+</resources>

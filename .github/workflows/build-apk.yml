@@ -1,0 +1,61 @@
+name: Build Satellite APK
+
+# OwnTV (GPLv3) fork'u + uydu (DVB) eklentileri icin debug APK uretir.
+# Normal kurulum icindir (kullanici imzali debug key). Sisteme tam erisim icin
+# aosp/README-AOSP.md'deki platform imzasi adimlarini izleyin.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "arena/**"
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25" # OwnTV gradle-daemon-jvm.properties toolchain'i
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Uydu birim testleri
+        run: |
+          chmod +x ./gradlew
+          ./gradlew :app:testStandardDebugUnitTest --tests "com.gencode399.tv.*" --stacktrace
+
+      - name: Build APK (arm - gercek TV'ler)
+        run: ./gradlew :app:assembleStandardDebug --stacktrace
+
+      - name: Build APK (x86_64 - emulator)
+        run: ./gradlew :app:assembleX86_64Debug --stacktrace
+
+      - name: APK artifact (arm)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SatelliteLiveChannels-arm
+          path: app/build/outputs/apk/standard/debug/*.apk
+          if-no-files-found: error
+
+      - name: APK artifact (x86_64)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SatelliteLiveChannels-x86_64
+          path: app/build/outputs/apk/x86_64/debug/*.apk
+          if-no-files-found: error

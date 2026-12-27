@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TvInputService metadata (AOSP androidtv-sample-inputs deseni).
+     canRecord=false: ilk surum recording desteklemez (Tuner DVR ayri is). -->
+<tv-input xmlns:android="http://schemas.android.com/apk/res/android"
+    android:canRecord="false"
+    android:setupActivity="com.gencode399.tv.ui.SatelliteSetupActivity"
+    android:settingsActivity="com.gencode399.tv.ui.SatelliteSetupActivity" />

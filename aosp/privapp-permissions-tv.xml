@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sistem izinleri whitelist'i.
+  Bu uygulama /system/priv-app altına PLATFORM imzasiyla kurulursa asagidaki
+  signature|privileged izinler otomatik verilir (Android 8+ privapp-permissions modeli).
+  Normal kullanici APK'sinda bu izinlerin cogu verilmez; uygulama o durumda da calisir
+  (IPTV + kendi kanallari), yalniz Tuner Framework / tum EPG'ye erisim kapali kalir.
+
+  Kurulum: bu dosyayi aosp/README-AOSP.md'deki gibi /system/etc/permissions/ altina koyun.
+-->
+<permissions>
+    <privapp-permissions package="tv.own.owntv">
+        <!-- TvInput'ini ekle/guncelle, kanal/program yaz -->
+        <permission name="android.permission.MODIFY_TV_INPUTS" />
+        <!-- Tuner Framework (@SystemApi Tuner/Frontend/Filter) erisimi -->
+        <permission name="android.permission.ACCESS_TV_TUNER" />
+        <!-- TvProvider: kendi listesinden fazlasini okuyabilme (signature|privileged) -->
+        <permission name="com.android.providers.tv.permission.ACCESS_ALL_EPG_DATA" />
+        <permission name="com.android.providers.tv.permission.READ_EPG_DATA" />
+        <permission name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+        <permission name="android.permission.READ_TV_LISTINGS" />
+        <permission name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,33 @@
+{
+  "not": "Demo/test kanallari: herkese acik test akislari (Mux/Apple/Google sample). Kendi M3U listenizi Setup'tan veya bu dosyayi duzenleyerek ekleyin. Uydu kanallari DVB taramasindan gelir, buraya yazilmaz.",
+  "channels": [
+    {
+      "name": "Test Yayini (HLS)",
+      "displayNumber": "1",
+      "kind": "iptv",
+      "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "description": "Mux test akisi - HLS calisma testi"
+    },
+    {
+      "name": "Apple BipBop (HLS)",
+      "displayNumber": "2",
+      "kind": "iptv",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_hevc/master.m3u8",
+      "description": "Apple HLS test akisi"
+    },
+    {
+      "name": "Big Buck Bunny (MP4)",
+      "displayNumber": "3",
+      "kind": "iptv",
+      "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4",
+      "description": "MP4 calisma testi"
+    },
+    {
+      "name": "Sintel Trailer (MP4)",
+      "displayNumber": "4",
+      "kind": "iptv",
+      "url": "https://download.samplelib.com/mp4/sample-15s.mp4",
+      "description": "MP4 calisma testi"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "not": "Frekans Hz, sembol hizi sembol/sn. Degerler bilinen FTA transponderlardan ornek alinmistir; bolgenize gore lyngsat/kralestv vb. kaynaklardan guncelleyin. Sat=uydu.",
+  "turksat42": [
+    {"freq": 11794000000, "sr": 30000, "pol": "V", "mod": "8PSK", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11881000000, "sr": 27500, "pol": "V", "mod": "8PSK", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 12034000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 12188000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 12344000000, "sr": 30000, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11012000000, "sr": 22222, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 3A 42E"},
+    {"freq": 11054000000, "sr": 30000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11196000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11509000000, "sr": 30000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11746000000, "sr": 27500, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11916000000, "sr": 25000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"},
+    {"freq": 11977000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Turksat 4A 42E"}
+  ],
+  "hotbird13": [
+    {"freq": 10719000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 11034000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 11278000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 11373000000, "sr": 27500, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 11727000000, "sr": 29900, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 12092000000, "sr": 27500, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 12226000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"},
+    {"freq": 12520000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Hotbird 13G 13E"}
+  ],
+  "astra19": [
+    {"freq": 10714000000, "sr": 22000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Astra 1KR 19.2E"},
+    {"freq": 11023000000, "sr": 22000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Astra 1G 19.2E"},
+    {"freq": 11288000000, "sr": 22000, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Astra 1KR 19.2E"},
+    {"freq": 11362000000, "sr": 22000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Astra 1L 19.2E"},
+    {"freq": 11508000000, "sr": 22000, "pol": "V", "mod": "8PSK", "std": "S2", "sat": "Astra 1N 19.2E"},
+    {"freq": 11817000000, "sr": 29700, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Astra 1KR 19.2E"},
+    {"freq": 11954000000, "sr": 27500, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Astra 1H 19.2E"},
+    {"freq": 12246000000, "sr": 29700, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Astra 1KR 19.2E"}
+  ],
+  "eutelsat7": [
+    {"freq": 10721000000, "sr": 30000, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7B 7E"},
+    {"freq": 11070000000, "sr": 30000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7C 7E"},
+    {"freq": 11262000000, "sr": 27500, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7B 7E"},
+    {"freq": 11345000000, "sr": 30000, "pol": "V", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7B 7E"},
+    {"freq": 11471000000, "sr": 30000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7B 7E"},
+    {"freq": 11727000000, "sr": 30000, "pol": "H", "mod": "AUTO", "std": "S2", "sat": "Eutelsat 7B 7E"}
+  ]
+}
