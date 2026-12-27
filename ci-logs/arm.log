@@ -1,0 +1,187 @@
+Calculating task graph as no cached configuration is available for tasks: :app:assembleStandardDebug
+> Task :app:generateStandardDebugAssets UP-TO-DATE
+> Task :app:verifyI18nLiterals UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :app:mergeStandardDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:processStandardDebugNavigationResources UP-TO-DATE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:generateStandardDebugRFile UP-TO-DATE
+> Task :app:kspStandardDebugKotlin UP-TO-DATE
+> Task :app:compileStandardDebugKotlin UP-TO-DATE
+> Task :app:mergeStandardDebugAssets
+
+> Task :app:compileStandardDebugJavaWithJavac FAILED
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:83: error: cannot find symbol
+        v.put(TvContract.Channels.COLUMN_NAME, name);
+                                 ^
+  symbol:   variable COLUMN_NAME
+  location: class Channels
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:93: error: cannot find symbol
+        v.put(TvContract.Channels.COLUMN_VIDEO_TYPE, TvContract.Channels.VIDEO_TYPE_STREAM);
+                                 ^
+  symbol:   variable COLUMN_VIDEO_TYPE
+  location: class Channels
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:93: error: cannot find symbol
+        v.put(TvContract.Channels.COLUMN_VIDEO_TYPE, TvContract.Channels.VIDEO_TYPE_STREAM);
+                                                                        ^
+  symbol:   variable VIDEO_TYPE_STREAM
+  location: class Channels
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:139: error: cannot find symbol
+        ch.name = getString(c, TvContract.Channels.COLUMN_NAME);
+                                                  ^
+  symbol:   variable COLUMN_NAME
+  location: class Channels
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:155: error: non-static variable standard cannot be referenced from a static context
+            switch (standard) {
+                    ^
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/tuner/TunerBridge.java:296: error: method invoke in class TunerBridge.FilterCallbackHandler cannot be applied to given types;
+                        invoke(mFilter, "flush");
+                        ^
+  required: Object,Method,Object[]
+  found:    Object,String
+  reason: actual and formal argument lists differ in length
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:115: error: constructor Session in class Session cannot be applied to given types;
+            super(context, inputId);
+            ^
+  required: Context
+  found:    Context,String
+  reason: actual and formal argument lists differ in length
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:176: error: method does not override or implement a method from a supertype
+        @Override
+        ^
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:377: error: mediaTrackGroup has private access in Group
+                            group.mediaTrackGroup, 0);
+                                 ^
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:395: error: cannot find symbol
+                case TvTrackInfo.TYPE_TEXT: return C.TRACK_TYPE_TEXT;
+                                ^
+  symbol:   variable TYPE_TEXT
+  location: class TvTrackInfo
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/ChannelStore.java:38: error: cannot find symbol
+            TvContract.Channels.COLUMN_NAME,
+                               ^
+  symbol:   variable COLUMN_NAME
+  location: class Channels
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/tuner/TsSectionParser.java:221: error: cannot find symbol
+                            svc(serviceId).name = cleanServiceName(
+                            ^
+  symbol:   method svc(int)
+  location: class TsSectionParser
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java:127: error: cannot find symbol
+                v.put(TvContract.Programs.COLUMN_DESCRIPTION, p.description);
+                                         ^
+  symbol:   variable COLUMN_DESCRIPTION
+  location: class Programs
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java:145: error: incompatible types: List<ContentProviderOperation> cannot be converted to ArrayList<ContentProviderOperation>
+            getContentResolver().applyBatch(TvContract.AUTHORITY, ops);
+                                                                  ^
+/home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/ui/SatelliteWatchActivity.java:45: error: illegal forward reference
+    private final Runnable mHideBanner = () -> mBanner.setVisibility(View.GONE);
+                                               ^
+Note: /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+15 errors
+
+> Task :app:compressStandardDebugAssets
+> Task :app:checkStandardDebugDuplicateClasses
+> Task :app:generateStandardDebugGlobalSynthetics
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798378315749.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/tv/tv/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileStandardDebugJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:83: error: cannot find symbol
+          v.put(TvContract.Channels.COLUMN_NAME, name);
+                                   ^
+    symbol:   variable COLUMN_NAME
+    location: class Channels
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:93: error: cannot find symbol
+          v.put(TvContract.Channels.COLUMN_VIDEO_TYPE, TvContract.Channels.VIDEO_TYPE_STREAM);
+                                   ^
+    symbol:   variable COLUMN_VIDEO_TYPE
+    location: class Channels
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:93: error: cannot find symbol
+          v.put(TvContract.Channels.COLUMN_VIDEO_TYPE, TvContract.Channels.VIDEO_TYPE_STREAM);
+                                                                          ^
+    symbol:   variable VIDEO_TYPE_STREAM
+    location: class Channels
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:139: error: cannot find symbol
+          ch.name = getString(c, TvContract.Channels.COLUMN_NAME);
+                                                    ^
+    symbol:   variable COLUMN_NAME
+    location: class Channels
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:395: error: cannot find symbol
+                  case TvTrackInfo.TYPE_TEXT: return C.TRACK_TYPE_TEXT;
+                                  ^
+    symbol:   variable TYPE_TEXT
+    location: class TvTrackInfo
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/ChannelStore.java:38: error: cannot find symbol
+              TvContract.Channels.COLUMN_NAME,
+                                 ^
+    symbol:   variable COLUMN_NAME
+    location: class Channels
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java:127: error: cannot find symbol
+                  v.put(TvContract.Programs.COLUMN_DESCRIPTION, p.description);
+                                           ^
+    symbol:   variable COLUMN_DESCRIPTION
+    location: class Programs
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/Channel.java:155: error: non-static variable standard cannot be referenced from a static context
+              switch (standard) {
+                      ^
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/tuner/TunerBridge.java:296: error: method invoke in class TunerBridge.FilterCallbackHandler cannot be applied to given types;
+                          invoke(mFilter, "flush");
+                          ^
+    required: Object,Method,Object[]
+    found:    Object,String
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:115: error: constructor Session in class Session cannot be applied to given types;
+              super(context, inputId);
+              ^
+    required: Context
+    found:    Context,String
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:176: error: method does not override or implement a method from a supertype
+          @Override
+          ^
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/SatelliteTvInputService.java:377: error: mediaTrackGroup has private access in Group
+                              group.mediaTrackGroup, 0);
+                                   ^
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/tuner/TsSectionParser.java:221: error: cannot find symbol
+                              svc(serviceId).name = cleanServiceName(
+                              ^
+    symbol:   method svc(int)
+    location: class TsSectionParser
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java:145: error: incompatible types: List<ContentProviderOperation> cannot be converted to ArrayList<ContentProviderOperation>
+              getContentResolver().applyBatch(TvContract.AUTHORITY, ops);
+                                                                    ^
+  /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/ui/SatelliteWatchActivity.java:45: error: illegal forward reference
+      private final Runnable mHideBanner = () -> mBanner.setVisibility(View.GONE);
+                                                 ^
+  Note: /home/runner/work/tv/tv/app/src/main/java/com/gencode399/tv/data/EpgSyncJobService.java uses or overrides a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  15 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 5s
+15 actionable tasks: 5 executed, 10 up-to-date
+Configuration cache entry stored.
