@@ -12,7 +12,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -65,6 +65,22 @@ jobs:
           echo "## Derleme hatasi ozeti" >> "$GITHUB_STEP_SUMMARY"
           tail -n 300 /tmp/gradle-arm.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
           tail -n 300 /tmp/gradle-x86.log >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+
+      - name: Hata logunu diagnostics branch'ine gonder
+        if: failure()
+        run: |
+          set +e
+          mkdir -p ci-logs
+          tail -n 500 /tmp/gradle-test.log > ci-logs/test.log 2>/dev/null
+          tail -n 500 /tmp/gradle-arm.log > ci-logs/arm.log 2>/dev/null
+          tail -n 500 /tmp/gradle-x86.log > ci-logs/x86.log 2>/dev/null
+          find app/build/test-results app/build/reports app/build/outputs -type f 2>/dev/null | head -80 | while read -r f; do mkdir -p "ci-logs/$(dirname "$f")"; cp "$f" "ci-logs/$f" 2>/dev/null; done
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git checkout -b "ci-logs-${GITHUB_RUN_ID}"
+          git add ci-logs
+          git commit -m "CI logs run ${GITHUB_RUN_ID}" || true
+          git push origin "HEAD:ci-logs-${GITHUB_RUN_ID}" || true
 
       - name: APK artifact (arm)
         uses: actions/upload-artifact@v4
