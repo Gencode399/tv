@@ -6,6 +6,11 @@ name: Build Satellite APK
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_apk:
+        description: "APK'lari apk-latest branch'ine push'la"
+        type: boolean
+        default: false
   push:
     branches:
       - "arena/**"
@@ -95,3 +100,28 @@ jobs:
           name: SatelliteLiveChannels-x86_64
           path: app/build/outputs/apk/x86_64/debug/*.apk
           if-no-files-found: error
+
+      - name: APK'lari apk-latest branch'ine gonder
+        if: ${{ inputs.publish_apk }}
+        run: |
+          set -e
+          mkdir -p /tmp/apkpush
+          cp app/build/outputs/apk/standard/debug/*.apk /tmp/apkpush/SatelliteLiveChannels-arm-debug.apk
+          cp app/build/outputs/apk/x86_64/debug/*.apk /tmp/apkpush/SatelliteLiveChannels-x86_64-debug.apk
+          ls -lh /tmp/apkpush
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git checkout --orphan apk-latest
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/apkpush/*.apk .
+          cat > README-APK.md <<'EOF'
+          # SatelliteLiveChannels APK (debug)
+          - `SatelliteLiveChannels-arm-debug.apk` - gercek Android TV (arm64-v8a + armeabi-v7a)
+          - `SatelliteLiveChannels-x86_64-debug.apk` - x86_64 emulator
+          Kurulum: TV'ye adb ile `adb install -r SatelliteLiveChannels-arm-debug.apk`
+          veya USB'den kurun. Debug (kullanici) imzali surumdur; tam sistem erisimi icin
+          aosp/README-AOSP.md'deki platform imzasi adimlarini izleyin.
+          EOF
+          git add *.apk README-APK.md
+          git commit -m "APK debug (run ${GITHUB_RUN_ID})"
+          git push -f origin apk-latest
